@@ -1,1 +1,4 @@
-• A week wrap-up from Sunday evening through Monday: each child sees their own week, the parent sees the whole family's.
+• Setup codes are longer, and a parent's code is now valid for 24 hours.
+• After several wrong codes in a row, the app asks you to wait 15 minutes before trying again.
+• Signing out now reliably stops that phone's evening reminders.
+• Security and reliability improvements.

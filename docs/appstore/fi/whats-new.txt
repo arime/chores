@@ -1,1 +1,4 @@
-• Viikon kooste sunnuntai-illasta maanantain loppuun: lapsi näkee oman viikkonsa, vanhempi koko perheen.
+• Käyttöönottokoodit ovat pidempiä, ja vanhemman koodi on nyt voimassa 24 tuntia.
+• Jos koodi menee useita kertoja peräkkäin väärin, sovellus pyytää odottamaan 15 minuuttia ennen uutta yritystä.
+• Uloskirjautuminen lopettaa nyt varmasti puhelimen iltamuistutukset.
+• Tietoturva- ja luotettavuusparannuksia.
