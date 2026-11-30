@@ -1,0 +1,1900 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ of chores were ticked, %@." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikolla %2$@ tehtiin %1$@ tehtävistä."
+          }
+        }
+      }
+    },
+    "%@ of this week's chores ticked so far." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tämän viikon tehtävistä on tehty."
+          }
+        }
+      }
+    },
+    "%@ – %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ already has every chore on this day." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki tämän päivän tehtävät on jo määritetty: %@."
+          }
+        }
+      }
+    },
+    "%@ done" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tehty"
+          }
+        }
+      }
+    },
+    "%@, %lld of %lld done" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld tehty, %3$lld yhteensä"
+          }
+        }
+      }
+    },
+    "%@, nothing scheduled" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, ei tehtäviä"
+          }
+        }
+      }
+    },
+    "%lld active" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytössä: %lld"
+          }
+        }
+      }
+    },
+    "%lld children" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lapsia: %lld"
+          }
+        }
+      }
+    },
+    "%lld left to tick — there's still time before bed." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vielä %lld tekemättä — ehdit hyvin ennen nukkumaanmenoa."
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld done" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld tehty, %2$lld yhteensä"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "ABC123" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ABC123"
+          }
+        }
+      }
+    },
+    "Active" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Käytössä"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää"
+          }
+        }
+      }
+    },
+    "Add a child under Manage → People first." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää ensin lapsi kohdassa Hallinta → Ihmiset."
+          }
+        }
+      }
+    },
+    "Add child" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää lapsi"
+          }
+        }
+      }
+    },
+    "Add chore" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää tehtävä"
+          }
+        }
+      }
+    },
+    "Add parent" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää vanhempi"
+          }
+        }
+      }
+    },
+    "Add some chores under Manage → Chores first." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää ensin tehtäviä kohdassa Hallinta → Tehtävät."
+          }
+        }
+      }
+    },
+    "Add them under Manage → People." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää heidät kohdassa Hallinta → Ihmiset."
+          }
+        }
+      }
+    },
+    "All done" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki tehty"
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkistoi"
+          }
+        }
+      }
+    },
+    "Archived (%lld)" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkistoidut (%lld)"
+          }
+        }
+      }
+    },
+    "Archived chores keep their history and their place in the schedule, but don't appear on anyone's list." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arkistoidut tehtävät säilyttävät historiansa ja paikkansa aikataulussa, mutta eivät näy kenenkään listalla."
+          }
+        }
+      }
+    },
+    "Ask a parent to open Manage → People and show you a code." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyydä vanhempaa avaamaan Hallinta → Ihmiset ja näyttämään sinulle koodi."
+          }
+        }
+      }
+    },
+    "Ask a parent to open Manage → People and show you a new code." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pyydä vanhempaa avaamaan Hallinta → Ihmiset ja näyttämään sinulle uusi koodi."
+          }
+        }
+      }
+    },
+    "Assign to %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisää tehtävä: %@"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takaisin"
+          }
+        }
+      }
+    },
+    "Back to today" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takaisin tähän päivään"
+          }
+        }
+      }
+    },
+    "Can't reach the server" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelimeen ei saada yhteyttä"
+          }
+        }
+      }
+    },
+    "Can't reach the server. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelimeen ei saada yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peruuta"
+          }
+        }
+      }
+    },
+    "Check this device's connection first." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarkista ensin tämän laitteen verkkoyhteys."
+          }
+        }
+      }
+    },
+    "Child" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lapsi"
+          }
+        }
+      }
+    },
+    "Children" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lapset"
+          }
+        }
+      }
+    },
+    "Chores" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehtävät"
+          }
+        }
+      }
+    },
+    "Chores today" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehtäviä tänään"
+          }
+        }
+      }
+    },
+    "Chores tonight" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illan tehtävät"
+          }
+        }
+      }
+    },
+    "%lld chores still unticked. Done them? Tick them off." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "1 chore still unticked. Done it? Tick it off."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld chores still unticked. Done them? Tick them off."
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "1 tehtävä on vielä kuittaamatta. Tehty? Kuittaa se."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tehtävää on vielä kuittaamatta. Tehty? Kuittaa ne."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Colour" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Väri"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jatka"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi"
+          }
+        }
+      }
+    },
+    "Copy %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi päivä"
+          }
+        }
+      }
+    },
+    "Copy %@ to…" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi tämä päivä…"
+          }
+        }
+      }
+    },
+    "Copy to" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopioi päiville"
+          }
+        }
+      }
+    },
+    "Copying replaces everything already assigned on the target days." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopiointi korvaa kaiken, mitä kohdepäiville on jo määritetty."
+          }
+        }
+      }
+    },
+    "Couldn't add %@. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lisääminen epäonnistui: %@. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't assign %@. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Määrittäminen epäonnistui: %@. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't copy the day. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivän kopiointi epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't create a code. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodin luominen epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't delete %@. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistaminen epäonnistui: %@. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't do that. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toiminto ei onnistunut. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't remove that chore. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehtävän poistaminen epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't rename that chore. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimen vaihtaminen epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't save. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallennus epäonnistui. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't sign in. Please try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjautuminen ei onnistunut. Yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't start a session. Try restarting the app." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istunnon aloitus ei onnistunut. Käynnistä sovellus uudelleen."
+          }
+        }
+      }
+    },
+    "Couldn't update %@. Check your connection and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivittäminen epäonnistui: %@. Tarkista verkkoyhteys ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Create" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luo"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivä"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista"
+          }
+        }
+      }
+    },
+    "Delete %@?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaanko %@?"
+          }
+        }
+      }
+    },
+    "Delete account" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista tili"
+          }
+        }
+      }
+    },
+    "Delete your account?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistetaanko tilisi?"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulje"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valmis"
+          }
+        }
+      }
+    },
+    "Enjoy it." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nauti siitä."
+          }
+        }
+      }
+    },
+    "Enter a code" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syötä koodi"
+          }
+        }
+      }
+    },
+    "Enter code" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syötä koodi"
+          }
+        }
+      }
+    },
+    "Enter the code from your parent." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syötä koodi, jonka sait vanhemmaltasi."
+          }
+        }
+      }
+    },
+    "Enter this on %@'s device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Syötä tämä koodi laitteella, jota %@ käyttää"
+          }
+        }
+      }
+    },
+    "EVENING_PUSH_TITLE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chores tonight"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illan tehtävät"
+          }
+        }
+      }
+    },
+    "EVENING_PUSH_BODY_ONE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 chore is still unticked."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 tehtävä on vielä kuittaamatta."
+          }
+        }
+      }
+    },
+    "EVENING_PUSH_BODY_MANY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chores are still unticked."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tehtävää on vielä kuittaamatta."
+          }
+        }
+      }
+    },
+    "Evening reminder" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iltamuistutus"
+          }
+        }
+      }
+    },
+    "Every chore for this week is ticked." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaikki tämän viikon tehtävät on tehty."
+          }
+        }
+      }
+    },
+    "Every chore, every day. Legend." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joka tehtävä, joka päivä. Legenda."
+          }
+        }
+      }
+    },
+    "Expires in 24 hours. Generating a new code cancels this one." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhenee 24 tunnissa. Uuden koodin luominen mitätöi tämän."
+          }
+        }
+      }
+    },
+    "Expires in 7 days. Generating a new code cancels this one." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhenee 7 päivässä. Uuden koodin luominen mitätöi tämän."
+          }
+        }
+      }
+    },
+    "Family" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perhe"
+          }
+        }
+      }
+    },
+    "Family name" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Perheen nimi"
+          }
+        }
+      }
+    },
+    "Good going. New week, fresh start." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hyvin menee. Uusi viikko, uusi alku."
+          }
+        }
+      }
+    },
+    "Great week! Keep it rolling." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahtava viikko! Samaan malliin."
+          }
+        }
+      }
+    },
+    "Help" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohjeet"
+          }
+        }
+      }
+    },
+    "Household" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koti"
+          }
+        }
+      }
+    },
+    "I have a code" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minulla on koodi"
+          }
+        }
+      }
+    },
+    "I'm a parent" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olen vanhempi"
+          }
+        }
+      }
+    },
+    "I'm a parent — sign in" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olen vanhempi – kirjaudu sisään"
+          }
+        }
+      }
+    },
+    "Last updated %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivitetty viimeksi %@"
+          }
+        }
+      }
+    },
+    "Last week" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viime viikko"
+          }
+        }
+      }
+    },
+    "Leave" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistu"
+          }
+        }
+      }
+    },
+    "Leave this family" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistu perheestä"
+          }
+        }
+      }
+    },
+    "Leave this family?" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistutaanko perheestä?"
+          }
+        }
+      }
+    },
+    "Leaving gives up your place. Getting back in needs a new code from the other parent." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistuminen luovuttaa paikkasi. Takaisin pääsy vaatii uuden koodin toiselta vanhemmalta."
+          }
+        }
+      }
+    },
+    "Manage" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallinta"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimi"
+          }
+        }
+      }
+    },
+    "Nearly the end of the week" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikko on melkein paketissa"
+          }
+        }
+      }
+    },
+    "New code" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi koodi"
+          }
+        }
+      }
+    },
+    "New family" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi perhe"
+          }
+        }
+      }
+    },
+    "New week, fresh start!" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uusi viikko, uusi alku!"
+          }
+        }
+      }
+    },
+    "No children yet" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä lapsia"
+          }
+        }
+      }
+    },
+    "No children yet." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä lapsia."
+          }
+        }
+      }
+    },
+    "No chores yet." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei vielä tehtäviä."
+          }
+        }
+      }
+    },
+    "Not set up" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei käytössä"
+          }
+        }
+      }
+    },
+    "Nothing on %@." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tehtäviä: %@."
+          }
+        }
+      }
+    },
+    "nothing scheduled" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ei tehtäviä"
+          }
+        }
+      }
+    },
+    "Nothing scheduled" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tehtäviä"
+          }
+        }
+      }
+    },
+    "Nothing scheduled, enjoy your day off!" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tehtäviä, nauti vapaapäivästä!"
+          }
+        }
+      }
+    },
+    "Nothing today" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ei tehtäviä tänään"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Only a parent who has signed in with Apple can start a family. Sign in with Apple, then try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain Applella kirjautunut vanhempi voi aloittaa perheen. Kirjaudu Applella ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Only needed if they get a new device or reinstall the app." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarvitaan vain, jos hän saa uuden laitteen tai asentaa sovelluksen uudelleen."
+          }
+        }
+      }
+    },
+    "Parent" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhempi"
+          }
+        }
+      }
+    },
+    "Parents" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhemmat"
+          }
+        }
+      }
+    },
+    "Parents share everything: each can edit chores and the schedule, and tick anything off. Tap another parent to show a setup code for their device." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vanhemmilla on samat oikeudet: kumpi tahansa voi muokata tehtäviä ja aikataulua ja merkitä mitä tahansa tehdyksi. Napauta toista vanhempaa näyttääksesi käyttöönottokoodin hänen laitteelleen."
+          }
+        }
+      }
+    },
+    "People" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ihmiset"
+          }
+        }
+      }
+    },
+    "Please fill in both names." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Täytä molemmat nimet."
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tietosuojakäytäntö"
+          }
+        }
+      }
+    },
+    "Remind me" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistuta minua"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pois"
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muistutukset"
+          }
+        }
+      }
+    },
+    "Afternoon reminder" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iltapäivän muistutus"
+          }
+        }
+      }
+    },
+    "Each fires only when this child still has chores unticked." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kumpikin tulee vain, jos lapsella on vielä kuittaamattomia tehtäviä."
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista"
+          }
+        }
+      }
+    },
+    "Rename chore" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaihda tehtävän nimi"
+          }
+        }
+      }
+    },
+    "Restore" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palauta"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tallenna"
+          }
+        }
+      }
+    },
+    "Schedule" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aikataulu"
+          }
+        }
+      }
+    },
+    "Sent to this phone at this time when a child still has chores unticked." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lähetetään tähän puhelimeen tähän aikaan, jos lapsella on vielä kuittaamattomia tehtäviä."
+          }
+        }
+      }
+    },
+    "Set up this device." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ota tämä laite käyttöön."
+          }
+        }
+      }
+    },
+    "Show setup code" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytä käyttöönottokoodi"
+          }
+        }
+      }
+    },
+    "Showing saved data" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Näytetään tallennetut tiedot"
+          }
+        }
+      }
+    },
+    "Sign in to keep your family" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu sisään, niin perheesi ei katoa"
+          }
+        }
+      }
+    },
+    "Sign in with Apple" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu Applella"
+          }
+        }
+      }
+    },
+    "Sign out" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaudu ulos"
+          }
+        }
+      }
+    },
+    "Signing in with Apple is what lets your family come back if this phone is replaced, wiped, or the app is reinstalled." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple-kirjautuminen on se, mikä tuo perheesi takaisin, jos puhelin vaihtuu, tyhjennetään tai sovellus asennetaan uudelleen."
+          }
+        }
+      }
+    },
+    "Signing out keeps your place — sign back in with Apple to return. Leaving gives it up, and deleting your account removes your sign-in with it." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uloskirjautuminen säilyttää paikkasi – kirjaudu takaisin Applella. Poistuminen luovuttaa paikan, ja tilin poistaminen vie Apple-kirjautumisen mukanaan."
+          }
+        }
+      }
+    },
+    "Something went wrong" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jotain meni vikaan"
+          }
+        }
+      }
+    },
+    "Something's wrong" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jokin meni vikaan"
+          }
+        }
+      }
+    },
+    "Start a family" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita perhe"
+          }
+        }
+      }
+    },
+    "Start a new family, or join one you've been given a code for." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aloita uusi perhe tai liity perheeseen, johon sinulle on annettu koodi."
+          }
+        }
+      }
+    },
+    "Tap a child to rename them, change their colour, or show a setup code." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta lasta vaihtaaksesi nimen tai värin, tai näyttääksesi käyttöönottokoodin."
+          }
+        }
+      }
+    },
+    "Tap to rename. Swipe to archive." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napauta vaihtaaksesi nimen. Pyyhkäise arkistoidaksesi."
+          }
+        }
+      }
+    },
+    "That code has already been used. Ask your parent for a new one." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodi on jo käytetty. Pyydä vanhemmaltasi uusi."
+          }
+        }
+      }
+    },
+    "That code has expired. Ask your parent for a new one." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodi on vanhentunut. Pyydä vanhemmaltasi uusi."
+          }
+        }
+      }
+    },
+    "The server refused the request" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Palvelin hylkäsi pyynnön"
+          }
+        }
+      }
+    },
+    "This child's device isn't set up yet." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämän lapsen laitetta ei ole vielä otettu käyttöön."
+          }
+        }
+      }
+    },
+    "This day hasn't happened yet." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä päivä ei ole vielä koittanut."
+          }
+        }
+      }
+    },
+    "This deletes your Apple sign-in for Chores and removes you from the family. This cannot be undone." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä poistaa Chores-sovelluksen Apple-kirjautumisen ja poistaa sinut perheestä. Tätä ei voi peruuttaa."
+          }
+        }
+      }
+    },
+    "This device" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä laite"
+          }
+        }
+      }
+    },
+    "This device is already set up." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä laite on jo otettu käyttöön."
+          }
+        }
+      }
+    },
+    "This device isn't set up" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tätä laitetta ei ole otettu käyttöön"
+          }
+        }
+      }
+    },
+    "This is a fault in the app or its database, not in this device's connection." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vika on sovelluksessa tai sen tietokannassa, ei tämän laitteen verkkoyhteydessä."
+          }
+        }
+      }
+    },
+    "This removes %@ from the family, takes them off the schedule, and deletes everything they've ever ticked off. This cannot be undone." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä poistaa perheestä: %@. Hän katoaa aikataulusta, ja kaikki hänen tekemikseen merkityt tehtävät poistetaan. Tätä ei voi peruuttaa."
+          }
+        }
+      }
+    },
+    "This week" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tämä viikko"
+          }
+        }
+      }
+    },
+    "This week only." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vain tämä viikko."
+          }
+        }
+      }
+    },
+    "This week so far" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikko tähän mennessä"
+          }
+        }
+      }
+    },
+    "This week, wrapped up" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikko paketissa"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tänään"
+          }
+        }
+      }
+    },
+    "Today · %@" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tänään · %@"
+          }
+        }
+      }
+    },
+    "Too many wrong codes. Wait 15 minutes, then try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liian monta väärää koodia. Odota 15 minuuttia ja yritä sitten uudelleen."
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yritä uudelleen"
+          }
+        }
+      }
+    },
+    "We don't recognise that code. Check for typos and try again." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodia ei löytynyt. Tarkista kirjoitusvirheet ja yritä uudelleen."
+          }
+        }
+      }
+    },
+    "Week" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikko"
+          }
+        }
+      }
+    },
+    "Week complete!" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viikko valmis!"
+          }
+        }
+      }
+    },
+    "You" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinä"
+          }
+        }
+      }
+    },
+    "You can tick these off on the day." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voit merkitä nämä tehdyiksi kyseisenä päivänä."
+          }
+        }
+      }
+    },
+    "You have %lld chores today." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You have 1 chore today."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You have %lld chores today."
+                }
+              }
+            }
+          }
+        },
+        "fi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sinulla on 1 tehtävä tänään."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Sinulla on %lld tehtävää tänään."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "You ticked every single chore. Nice one." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teit ihan joka ikisen tehtävän. Hienoa!"
+          }
+        }
+      }
+    },
+    "You'll be removed from this family. The other parent can give you a new code if you want back in." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinut poistetaan tästä perheestä. Toinen vanhempi voi antaa sinulle uuden koodin, jos haluat takaisin."
+          }
+        }
+      }
+    },
+    "You're not able to do that." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sinulla ei ole oikeutta tähän."
+          }
+        }
+      }
+    },
+    "You're signed in" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olet kirjautunut sisään"
+          }
+        }
+      }
+    },
+    "You're the only parent, so leaving or deleting your account removes the whole family." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olet perheen ainoa vanhempi, joten poistuminen tai tilin poistaminen poistaa koko perheen."
+          }
+        }
+      }
+    },
+    "You're the only parent, so leaving removes the whole family." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olet perheen ainoa vanhempi, joten poistuminen poistaa koko perheen."
+          }
+        }
+      }
+    },
+    "You're the only parent, so this deletes the family, the children, the chores and all their history. This cannot be undone." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olet perheen ainoa vanhempi, joten tämä poistaa perheen, lapset, tehtävät ja koko historian. Tätä ei voi peruuttaa."
+          }
+        }
+      }
+    },
+    "You're the only parent, so this deletes your Apple sign-in for Chores along with the family, the children, the chores and all their history. This cannot be undone." : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olet perheen ainoa vanhempi, joten tämä poistaa Chores-sovelluksen Apple-kirjautumisen sekä perheen, lapset, tehtävät ja koko historian. Tätä ei voi peruuttaa."
+          }
+        }
+      }
+    },
+    "Your code" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koodisi"
+          }
+        }
+      }
+    },
+    "Your name" : {
+      "localizations" : {
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimesi"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

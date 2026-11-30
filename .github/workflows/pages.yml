@@ -1,0 +1,52 @@
+# Publishes docs/site/ to GitHub Pages, at https://arime.github.io/chores/.
+# Only docs/site is uploaded, so the pages sit at /privacy/ and /support/.
+
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time, and never cancel one halfway: a cancelled Pages
+# deployment can leave the site on the previous commit with no sign of it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # Current majors, which are ahead of the ones GitHub's starter workflow
+      # still ships. None of these takes an input that changed between them.
+      - uses: actions/checkout@v7
+
+      # A support page whose only address is a placeholder is worse than no
+      # page, and App Review reads these.
+      - name: Refuse to publish an unfilled contact address
+        run: |
+          if grep -rl 'SUPPORT_EMAIL_TODO' docs/site; then
+            echo '::error::docs/site still contains SUPPORT_EMAIL_TODO. Replace it with the real address before publishing.'
+            exit 1
+          fi
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

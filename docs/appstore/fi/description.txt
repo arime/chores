@@ -1,0 +1,27 @@
+Snappy Chores on yhden kotitalouden tehtävätaulu, jota kukin käyttää omalla puhelimellaan.
+
+Vanhempi ylläpitää listaa: keitä perheeseen kuuluu, mitä kotitöitä on tehtävänä ja kuka ne minäkin päivänä hoitaa. Kuvio toistuu joka viikko, joten käyttöönotto tehdään vain kerran. Tehtäviä ja aikataulua voi toki muokata myöhemminkin.
+
+Jokainen lapsi näkee laitteellaan päivän omat tehtävät ja voi kuitata ne tehdyiksi. Ruudulla ei ole muuta: ei pisteitä, ei viestejä, ei tapaa muokata listaa, ei mitään ostettavaa.
+
+MITÄ VANHEMPI NÄKEE
+
+• Jokaisen lapsen päivän tehtävät ja kuinka suuri osa niistä on tehty.
+• Kuluvan viikon aikataulun sekä jo tehdyt ja tulevat tehtävät.
+• Tehtävän voi kuitata lapsen puolesta — sitä iltaa varten, jolloin se todella tehtiin, mutta ei muistettu merkitä.
+• Hallinnassa Ihmiset, Tehtävät ja Aikataulu, eli koko käyttöönotto.
+
+MITÄ LAPSI NÄKEE
+
+• Päivän tehtävät.
+• Viikon, joten huominen ei tule yllätyksenä.
+• Halutessaan muistutuksen iltapäivällä niinä päivinä, joilla on tehtäviä.
+
+PYSYY POISSA TIELTÄ
+
+• Toimii ilman verkkoyhteyttä. Kuitattu tehtävä päätyy muille laitteille, kun yhteys palaa.
+• Lapsille ei tarvita tilejä. Vanhempi lisää lapsen etu- tai lempinimellä ja antaa lapsen laitteeseen lyhyen koodin. Siinä on koko käyttöönotto lapsen puolella.
+• Ei mainoksia, ei analytiikkaa, ei seurantaa, ei sovelluksen sisäisiä ostoja eikä tilausmaksua.
+• Suomeksi ja englanniksi, puhelimen kielen mukaan.
+
+Kaikki mitä sovellus säilyttää on sitä, mitä joku perheessä on kirjoittanut. Tilin poistaminen poistaa kaiken — perheen, lapset, tehtävät ja koko historian — heti, ilman että keneltäkään tarvitsee pyytää mitään.

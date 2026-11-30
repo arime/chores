@@ -1,0 +1,545 @@
+#!/bin/bash
+#
+# App Store Connect API helpers, sourced by testflight.sh and appstore.sh. Call
+# asc_require_credentials first. asc_request treats any non-2xx as fatal and
+# prints Apple's error detail.
+
+readonly ASC_API='https://api.appstoreconnect.apple.com/v1'
+
+asc_token_cache=''
+
+# ---------------------------------------------------------------------------
+# Credentials and auth
+# ---------------------------------------------------------------------------
+
+asc_require_credentials() {
+	[ -n "${ASC_KEY_PATH:-}" ] && [ -n "${ASC_KEY_ID:-}" ] && [ -n "${ASC_ISSUER_ID:-}" ] || {
+		cat >&2 <<-'EOF'
+		error: this needs an App Store Connect API key.
+
+		The Apple ID signed into Xcode is enough to upload a build, but not to
+		call the API — there is no way to mint a token from it. Create a key at
+		Users and Access → Integrations → App Store Connect API, then export:
+
+		  ASC_KEY_PATH=~/.appstoreconnect/private_keys/AuthKey_XXXXXXXXXX.p8
+		  ASC_KEY_ID=XXXXXXXXXX
+		  ASC_ISSUER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+
+		The key needs the App Manager or Admin role. A Developer-role key can
+		upload a build but cannot manage beta groups or the App Store listing.
+		EOF
+		exit 1
+	}
+	[ -f "$ASC_KEY_PATH" ] || fail "no App Store Connect API key at $ASC_KEY_PATH"
+}
+
+# Minted once per run. Apple caps a token at 20 minutes and the whole external
+# sequence is comfortably shorter than that, even including the processing wait.
+asc_token() {
+	if [ -z "$asc_token_cache" ]; then
+		asc_token_cache="$(python3 "$REPO_ROOT/tools/asc-jwt.py" \
+			--key "$ASC_KEY_PATH" --key-id "$ASC_KEY_ID" --issuer-id "$ASC_ISSUER_ID")" ||
+			fail 'could not mint an App Store Connect token'
+	fi
+	printf '%s' "$asc_token_cache"
+}
+
+# ---------------------------------------------------------------------------
+# HTTP
+# ---------------------------------------------------------------------------
+
+# asc_request METHOD PATH [JSON_BODY] -> response body on stdout
+asc_request() {
+	local method="$1" path="$2" body="${3:-}"
+	local args=(-sS -X "$method" -w $'\n%{http_code}'
+		-H "Authorization: Bearer $(asc_token)")
+
+	if [ -n "$body" ]; then
+		args+=(-H 'Content-Type: application/json' -d "$body")
+	fi
+
+	local response status payload
+	response="$(curl "${args[@]}" "$ASC_API$path")" ||
+		fail "could not reach the App Store Connect API ($method $path)"
+
+	status="${response##*$'\n'}"
+	payload="${response%$'\n'*}"
+
+	case "$status" in
+		2*) printf '%s' "$payload" ;;
+		401)
+			fail 'App Store Connect rejected the token (401). Check ASC_KEY_ID and ASC_ISSUER_ID match the key file, and that the key has not been revoked.' ;;
+		403)
+			fail "App Store Connect refused the request (403). The API key most likely lacks the App Manager or Admin role. Apple said: $(asc_detail "$payload")" ;;
+		*)
+			fail "$method $path failed with HTTP $status. Apple said: $(asc_detail "$payload")" ;;
+	esac
+}
+
+# The readable part of an error, including `meta.associatedErrors`, where a
+# refused submission keeps its actual reason.
+asc_detail() {
+	printf '%s' "$1" | jq -r '
+		[ .errors // [] | .[]
+		| (.detail // .title // empty),
+		  ( (.meta.associatedErrors // {}) | to_entries | .[].value[]
+		  | "  - \(.title // .code // "?") \(.detail // "")" )
+		] | join("\n")' 2>/dev/null ||
+		printf '%s' "$1"
+}
+
+# A GET that returns the body on 2xx and nothing otherwise, for "is it set up?".
+asc_probe() {
+	local response status
+	response="$(curl -sS -X GET -w $'\n%{http_code}' \
+		-H "Authorization: Bearer $(asc_token)" "$ASC_API$1")" || return 1
+
+	status="${response##*$'\n'}"
+	case "$status" in
+		2*) printf '%s' "${response%$'\n'*}" ;;
+		*) return 1 ;;
+	esac
+}
+
+# Whether a price schedule exists; submitting without one is refused.
+asc_has_price() {
+	asc_probe "/apps/$1/appPriceSchedule" | jq -e '.data.id // empty' >/dev/null 2>&1
+}
+
+# The computed age rating, empty until answered (the declaration always exists).
+asc_age_rating() {
+	asc_probe "/apps/$1/appInfos?limit=10" |
+		jq -r '[.data[].attributes.appStoreAgeRating | select(. != null)][0] // empty' 2>/dev/null
+}
+
+# ---------------------------------------------------------------------------
+# Lookups
+# ---------------------------------------------------------------------------
+
+asc_app_id() {
+	local bundle_id="$1" id
+	id="$(asc_request GET "/apps?filter%5BbundleId%5D=$bundle_id&limit=1" |
+		jq -r '.data[0].id // empty')"
+	[ -n "$id" ] || fail "no app with bundle id $bundle_id is visible to this API key"
+	printf '%s' "$id"
+}
+
+# A build's `version` is its build number, unique only within its marketing
+# version, so both are filtered on.
+asc_build_id() {
+	local app_id="$1" build_number="$2" marketing_version="$3" id
+	id="$(asc_request GET "/builds?filter%5Bapp%5D=$app_id&filter%5Bversion%5D=$build_number&filter%5BpreReleaseVersion.version%5D=$marketing_version&limit=1" |
+		jq -r '.data[0].id // empty')"
+	printf '%s' "$id"
+}
+
+asc_group_id() {
+	local app_id="$1" name="$2" group
+	group="$(asc_request GET "/apps/$app_id/betaGroups?limit=200" |
+		jq -r --arg name "$name" '.data[] | select(.attributes.name == $name) | "\(.id)\t\(.attributes.isInternalGroup)"')"
+
+	[ -n "$group" ] || {
+		local available
+		available="$(asc_request GET "/apps/$app_id/betaGroups?limit=200" |
+			jq -r '.data[] | "  \(.attributes.name)  (\(if .attributes.isInternalGroup then "internal" else "external" end))"')"
+		fail "no beta group named '$name'. Groups on this app:
+$available
+
+Create an external group in App Store Connect first — it needs Test Information
+(beta description, feedback email, contact details, privacy policy URL) filled
+in before external distribution is possible at all."
+	}
+
+	[ "$(printf '%s' "$group" | cut -f2)" = 'false' ] ||
+		fail "'$name' is an internal group. Internal builds are distributed automatically and need none of this; pass the name of an external group."
+
+	printf '%s' "$(printf '%s' "$group" | cut -f1)"
+}
+
+asc_app_name() {
+	asc_request GET "/apps/$1" | jq -r '.data.attributes.name // empty'
+}
+
+# The third-party content declaration, required before a first submission.
+asc_set_content_rights() {
+	asc_request PATCH "/apps/$1" "$(jq -nc --arg id "$1" --arg declaration "$2" \
+		'{data: {type: "apps", id: $id, attributes: {contentRightsDeclaration: $declaration}}}')" >/dev/null
+}
+
+# "<id>\t<build>" of the newest upload, of marketing version $2 if given.
+asc_latest_build() {
+	local filter=''
+	[ -z "${2:-}" ] || filter="&filter%5BpreReleaseVersion.version%5D=$2"
+	asc_request GET "/builds?filter%5Bapp%5D=$1$filter&sort=-uploadedDate&limit=1" |
+		jq -r '.data[0] | select(.) | [.id, .attributes.version] | @tsv'
+}
+
+# ---------------------------------------------------------------------------
+# The App Store version, and everything hanging off it
+#
+#   app
+#    ├── appInfo                       one per app, not per version
+#    │    ├── appInfoLocalizations     name, subtitle, privacy policy URL
+#    │    └── primary/secondaryCategory
+#    └── appStoreVersion               one per version number
+#         ├── appStoreVersionLocalizations   description, keywords, URLs,
+#         │    └── appScreenshotSets          what's new, promotional text
+#         │         └── appScreenshots
+#         ├── appStoreReviewDetail      contact details and notes for review
+#         └── build                     the binary this version ships
+# ---------------------------------------------------------------------------
+
+# find_ forms only read; plain forms create what is missing. --status uses find_.
+
+# Prints "<id>\t<state>", or nothing if this version does not exist yet.
+asc_find_version() {
+	asc_request GET "/apps/$1/appStoreVersions?filter%5Bplatform%5D=IOS&limit=50" |
+		jq -r --arg version "$2" '
+			.data[]
+			| select(.attributes.versionString == $version)
+			| [.id, (.attributes.appVersionState // .attributes.appStoreState // "UNKNOWN")]
+			| @tsv'
+}
+
+# The version resource for `version_string`, creating it if App Store Connect
+# has never heard of it. Prints "<id>\t<state>".
+asc_version() {
+	local app_id="$1" version_string="$2" found id
+	found="$(asc_find_version "$app_id" "$version_string")"
+
+	if [ -n "$found" ]; then
+		printf '%s' "$found"
+		return 0
+	fi
+
+	id="$(asc_request POST '/appStoreVersions' "$(jq -nc \
+		--arg app "$app_id" --arg version "$version_string" \
+		'{data: {type: "appStoreVersions",
+		         attributes: {platform: "IOS", versionString: $version},
+		         relationships: {app: {data: {type: "apps", id: $app}}}}}')" |
+		jq -r '.data.id')"
+	printf '%s\tPREPARE_FOR_SUBMISSION' "$id"
+}
+
+# How many iOS versions the app has had. The first must not send What's New.
+asc_version_count() {
+	asc_request GET "/apps/$1/appStoreVersions?filter%5Bplatform%5D=IOS&limit=200" |
+		jq -r '.data | length'
+}
+
+asc_patch_version() {
+	asc_request PATCH "/appStoreVersions/$1" "$(jq -nc --arg id "$1" --argjson attrs "$2" \
+		'{data: {type: "appStoreVersions", id: $id, attributes: $attrs}}')" >/dev/null
+}
+
+asc_app_info_id() {
+	# An app has one appInfo per state; the editable one is whichever is not
+	# already on the store.
+	asc_request GET "/apps/$1/appInfos?limit=10" |
+		jq -r '[.data[] | select((.attributes.appStoreState // .attributes.state // "") != "READY_FOR_SALE")][0].id
+			// .data[0].id // empty'
+}
+
+asc_set_categories() {
+	local app_info_id="$1" primary="$2" secondary="$3" relationships
+	relationships="$(jq -nc --arg primary "$primary" --arg secondary "$secondary" '
+		{primaryCategory: {data: (if $primary == "" then null else {type: "appCategories", id: $primary} end)},
+		 secondaryCategory: {data: (if $secondary == "" then null else {type: "appCategories", id: $secondary} end)}}')"
+	asc_request PATCH "/appInfos/$app_info_id" "$(jq -nc \
+		--arg id "$app_info_id" --argjson rel "$relationships" \
+		'{data: {type: "appInfos", id: $id, relationships: $rel}}')" >/dev/null
+}
+
+# The localization for `locale`, created if absent.
+asc_find_app_info_localization() {
+	asc_request GET "/appInfos/$1/appInfoLocalizations?limit=200" |
+		jq -r --arg locale "$2" '.data[] | select(.attributes.locale == $locale) | .id'
+}
+
+# `name` is required to create a localization but never sent when patching one;
+# a new language inherits the app's current name.
+asc_app_info_localization() {
+	local app_info_id="$1" locale="$2" name="$3" id
+	id="$(asc_find_app_info_localization "$app_info_id" "$locale")"
+	[ -z "$id" ] || { printf '%s' "$id"; return 0; }
+
+	asc_request POST '/appInfoLocalizations' "$(jq -nc \
+		--arg info "$app_info_id" --arg locale "$locale" --arg name "$name" \
+		'{data: {type: "appInfoLocalizations", attributes: {locale: $locale, name: $name},
+		         relationships: {appInfo: {data: {type: "appInfos", id: $info}}}}}')" |
+		jq -r '.data.id'
+}
+
+# Never sends `name`, which was reserved by hand.
+asc_patch_app_info_localization() {
+	asc_request PATCH "/appInfoLocalizations/$1" "$(jq -nc --arg id "$1" --argjson attrs "$2" \
+		'{data: {type: "appInfoLocalizations", id: $id, attributes: $attrs}}')" >/dev/null
+}
+
+asc_find_version_localization() {
+	asc_request GET "/appStoreVersions/$1/appStoreVersionLocalizations?limit=200" |
+		jq -r --arg locale "$2" '.data[] | select(.attributes.locale == $locale) | .id'
+}
+
+asc_version_localization() {
+	local version_id="$1" locale="$2" id
+	id="$(asc_find_version_localization "$version_id" "$locale")"
+	[ -z "$id" ] || { printf '%s' "$id"; return 0; }
+
+	asc_request POST '/appStoreVersionLocalizations' "$(jq -nc \
+		--arg version "$version_id" --arg locale "$locale" \
+		'{data: {type: "appStoreVersionLocalizations", attributes: {locale: $locale},
+		         relationships: {appStoreVersion: {data: {type: "appStoreVersions", id: $version}}}}}')" |
+		jq -r '.data.id'
+}
+
+asc_patch_version_localization() {
+	asc_request PATCH "/appStoreVersionLocalizations/$1" "$(jq -nc --arg id "$1" --argjson attrs "$2" \
+		'{data: {type: "appStoreVersionLocalizations", id: $id, attributes: $attrs}}')" >/dev/null
+}
+
+asc_set_review_detail() {
+	local version_id="$1" attrs="$2" id
+	id="$(asc_request GET "/appStoreVersions/$version_id/appStoreReviewDetail" |
+		jq -r '.data.id // empty')"
+
+	if [ -n "$id" ]; then
+		asc_request PATCH "/appStoreReviewDetails/$id" "$(jq -nc --arg id "$id" --argjson attrs "$attrs" \
+			'{data: {type: "appStoreReviewDetails", id: $id, attributes: $attrs}}')" >/dev/null
+	else
+		asc_request POST '/appStoreReviewDetails' "$(jq -nc \
+			--arg version "$version_id" --argjson attrs "$attrs" \
+			'{data: {type: "appStoreReviewDetails", attributes: $attrs,
+			         relationships: {appStoreVersion: {data: {type: "appStoreVersions", id: $version}}}}}')" >/dev/null
+	fi
+}
+
+# The declaration hangs off appInfo (asking a version 404s), and must be sent
+# whole: a partial update is a 409 listing the missing fields.
+asc_set_age_rating() {
+	local app_info_id="$1" attrs="$2" id
+	id="$(asc_request GET "/appInfos/$app_info_id/ageRatingDeclaration" |
+		jq -r '.data.id // empty')"
+	[ -n "$id" ] || fail 'this app has no age rating declaration to patch.'
+	asc_request PATCH "/ageRatingDeclarations/$id" "$(jq -nc --arg id "$id" --argjson attrs "$attrs" \
+		'{data: {type: "ageRatingDeclarations", id: $id, attributes: $attrs}}')" >/dev/null
+}
+
+asc_attach_build() {
+	asc_request PATCH "/appStoreVersions/$1/relationships/build" "$(jq -nc --arg build "$2" \
+		'{data: {type: "builds", id: $build}}')" >/dev/null
+}
+
+asc_attached_build() {
+	asc_request GET "/appStoreVersions/$1/build" | jq -r '.data.attributes.version // empty'
+}
+
+# ---------------------------------------------------------------------------
+# Screenshots
+#
+# Per image: reserve a slot, PUT the bytes, then commit with a checksum.
+# ---------------------------------------------------------------------------
+
+asc_find_screenshot_set() {
+	asc_request GET "/appStoreVersionLocalizations/$1/appScreenshotSets?limit=50" |
+		jq -r --arg type "$2" '.data[] | select(.attributes.screenshotDisplayType == $type) | .id'
+}
+
+asc_screenshot_set() {
+	local localization_id="$1" display_type="$2" id
+	id="$(asc_find_screenshot_set "$localization_id" "$display_type")"
+	[ -z "$id" ] || { printf '%s' "$id"; return 0; }
+
+	asc_request POST '/appScreenshotSets' "$(jq -nc \
+		--arg localization "$localization_id" --arg type "$display_type" \
+		'{data: {type: "appScreenshotSets", attributes: {screenshotDisplayType: $type},
+		         relationships: {appStoreVersionLocalization:
+		           {data: {type: "appStoreVersionLocalizations", id: $localization}}}}}')" |
+		jq -r '.data.id'
+}
+
+# Emptied before uploading, so a second run does not double the set.
+asc_clear_screenshot_set() {
+	local set_id="$1" id
+	while IFS= read -r id; do
+		[ -n "$id" ] || continue
+		asc_request DELETE "/appScreenshots/$id" >/dev/null
+	done < <(asc_request GET "/appScreenshotSets/$set_id/appScreenshots?limit=200" |
+		jq -r '.data[].id')
+}
+
+asc_upload_screenshot() {
+	local set_id="$1" path="$2"
+	local name size reservation screenshot_id count index operation
+	local method url offset length checksum state
+
+	name="$(basename "$path")"
+	size="$(wc -c < "$path" | tr -d ' ')"
+
+	reservation="$(asc_request POST '/appScreenshots' "$(jq -nc \
+		--arg set "$set_id" --arg name "$name" --argjson size "$size" \
+		'{data: {type: "appScreenshots", attributes: {fileName: $name, fileSize: $size},
+		         relationships: {appScreenshotSet: {data: {type: "appScreenshotSets", id: $set}}}}}')")"
+
+	screenshot_id="$(printf '%s' "$reservation" | jq -r '.data.id')"
+	count="$(printf '%s' "$reservation" | jq -r '.data.attributes.uploadOperations | length')"
+	[ "$count" -gt 0 ] || fail "App Store Connect reserved $name but offered nowhere to upload it to"
+
+	for ((index = 0; index < count; index++)); do
+		operation="$(printf '%s' "$reservation" | jq -c ".data.attributes.uploadOperations[$index]")"
+		method="$(printf '%s' "$operation" | jq -r '.method')"
+		url="$(printf '%s' "$operation" | jq -r '.url')"
+		offset="$(printf '%s' "$operation" | jq -r '.offset')"
+		length="$(printf '%s' "$operation" | jq -r '.length')"
+
+		# The pre-signed URL carries its own authorization; the API bearer token
+		# must not be sent with it.
+		local headers=()
+		local header value
+		while IFS=$'\t' read -r header value; do
+			[ -n "$header" ] || continue
+			headers+=(-H "$header: $value")
+		done < <(printf '%s' "$operation" | jq -r '.requestHeaders[]? | [.name, .value] | @tsv')
+
+		tail -c "+$((offset + 1))" "$path" | head -c "$length" |
+			curl -sS -f -X "$method" "${headers[@]+"${headers[@]}"}" --data-binary @- "$url" ||
+			fail "uploading $name failed on part $((index + 1)) of $count"
+	done
+
+	checksum="$(md5 -q "$path")"
+	asc_request PATCH "/appScreenshots/$screenshot_id" "$(jq -nc \
+		--arg id "$screenshot_id" --arg sum "$checksum" \
+		'{data: {type: "appScreenshots", id: $id,
+		         attributes: {uploaded: true, sourceFileChecksum: $sum}}}')" >/dev/null
+
+	# Apple validates asynchronously; read back whether it was accepted.
+	state="$(asc_request GET "/appScreenshots/$screenshot_id" |
+		jq -r '.data.attributes.assetDeliveryState.state // "UNKNOWN"')"
+	case "$state" in
+		FAILED|INVALID)
+			fail "App Store Connect rejected $name: $(asc_request GET "/appScreenshots/$screenshot_id" |
+				jq -r '[.data.attributes.assetDeliveryState.errors[]?.description] | join("; ")')" ;;
+	esac
+}
+
+# ---------------------------------------------------------------------------
+# The external sequence
+# ---------------------------------------------------------------------------
+
+# Polls until the build is processed; INVALID and FAILED stop early.
+asc_wait_for_processing() {
+	local app_id="$1" build_number="$2" marketing_version="$3" timeout="$4"
+	local waited=0 interval=30 build_id state
+
+	while [ "$waited" -lt "$timeout" ]; do
+		build_id="$(asc_build_id "$app_id" "$build_number" "$marketing_version")"
+
+		if [ -n "$build_id" ]; then
+			state="$(asc_request GET "/builds/$build_id" |
+				jq -r '.data.attributes.processingState // empty')"
+			case "$state" in
+				VALID)
+					printf '%s' "$build_id"
+					return 0 ;;
+				INVALID|FAILED)
+					fail "App Store Connect reports build $marketing_version-$build_number as $state. Check the email it sent for the reason." ;;
+			esac
+		fi
+
+		# Reported on stderr so stdout stays the build id and nothing else.
+		printf '  still %s after %ds...\n' "${state:-awaiting the build record}" "$waited" >&2
+		sleep "$interval"
+		waited=$((waited + interval))
+	done
+
+	fail "build $marketing_version-$build_number was still not ready after ${timeout}s. It may simply be slow — re-run with --external-only --build $build_number once it appears."
+}
+
+# The same text in every locale.
+asc_set_whats_new() {
+	local build_id="$1" text="$2" localizations count
+	localizations="$(asc_request GET "/builds/$build_id/betaBuildLocalizations?limit=200" |
+		jq -r '.data[].id')"
+
+	[ -n "$localizations" ] || {
+		printf '  no beta build localizations exist yet; skipping the What to Test note\n' >&2
+		return 0
+	}
+
+	count=0
+	local id body
+	while IFS= read -r id; do
+		body="$(jq -nc --arg id "$id" --arg text "$text" \
+			'{data: {type: "betaBuildLocalizations", id: $id, attributes: {whatsNew: $text}}}')"
+		asc_request PATCH "/betaBuildLocalizations/$id" "$body" >/dev/null
+		count=$((count + 1))
+	done <<< "$localizations"
+
+	printf '  What to Test set on %d localization(s)\n' "$count" >&2
+}
+
+asc_add_to_group() {
+	local build_id="$1" group_id="$2" body
+	body="$(jq -nc --arg id "$group_id" \
+		'{data: [{type: "betaGroups", id: $id}]}')"
+	asc_request POST "/builds/$build_id/relationships/betaGroups" "$body" >/dev/null
+}
+
+# A build already in review comes back as a 409.
+asc_submit_review() {
+	local build_id="$1" body
+	body="$(jq -nc --arg id "$build_id" \
+		'{data: {type: "betaAppReviewSubmissions", relationships: {build: {data: {type: "builds", id: $id}}}}}')"
+	asc_request POST '/betaAppReviewSubmissions' "$body" >/dev/null
+}
+
+# ---------------------------------------------------------------------------
+# App Review submission
+#
+# A submission is created empty, items are added, then it is submitted.
+# ---------------------------------------------------------------------------
+
+# Prints "<id>\t<state>" for a submission that is neither finished nor being
+# cancelled, or nothing if there is none.
+asc_find_review_submission() {
+	asc_request GET "/reviewSubmissions?filter%5Bapp%5D=$1&filter%5Bplatform%5D=IOS&limit=50" |
+		jq -r '[.data[] | select(.attributes.state != "COMPLETE" and .attributes.state != "CANCELING")][0]
+			| select(.) | [.id, .attributes.state] | @tsv'
+}
+
+# "<id>\t<state>" of the open submission, created if there is none.
+asc_review_submission() {
+	local app_id="$1" found id
+	found="$(asc_find_review_submission "$app_id")"
+
+	if [ -n "$found" ]; then
+		printf '%s' "$found"
+		return 0
+	fi
+
+	id="$(asc_request POST '/reviewSubmissions' "$(jq -nc --arg app "$app_id" \
+		'{data: {type: "reviewSubmissions", attributes: {platform: "IOS"},
+		         relationships: {app: {data: {type: "apps", id: $app}}}}}')" |
+		jq -r '.data.id')"
+	printf '%s\tREADY_FOR_REVIEW' "$id"
+}
+
+# Checks first, since adding the same version twice is an error.
+asc_add_submission_item() {
+	local submission_id="$1" version_id="$2" existing
+	existing="$(asc_request GET "/reviewSubmissions/$submission_id/items?limit=50" |
+		jq -r --arg version "$version_id" \
+			'.data[] | select(.relationships.appStoreVersion.data.id == $version) | .id')"
+	[ -z "$existing" ] || return 0
+
+	asc_request POST '/reviewSubmissionItems' "$(jq -nc \
+		--arg submission "$submission_id" --arg version "$version_id" \
+		'{data: {type: "reviewSubmissionItems",
+		         relationships: {reviewSubmission: {data: {type: "reviewSubmissions", id: $submission}},
+		                         appStoreVersion: {data: {type: "appStoreVersions", id: $version}}}}}')" >/dev/null
+}
+
+asc_submit_review_submission() {
+	asc_request PATCH "/reviewSubmissions/$1" "$(jq -nc --arg id "$1" \
+		'{data: {type: "reviewSubmissions", id: $id, attributes: {submitted: true}}}')" >/dev/null
+}

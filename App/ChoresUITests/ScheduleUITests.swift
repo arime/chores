@@ -1,0 +1,71 @@
+import XCTest
+
+/// Covers the parent's core setup workflow: add a child, add chores, build a
+/// weekly template, and copy a day.
+final class ScheduleUITests: ParentUITestCase {
+
+    func testParentCanBuildAScheduleAndCopyADay() {
+        let app = launchIntoParentMode()
+
+        addChild(app, named: "Kid")
+        addChore(app, named: "Dishes")
+        addChore(app, named: "Bins")
+
+        assign(app, chore: "Dishes", to: "Kid", onISOWeekday: 1)
+
+        // Copy Monday onto Wednesday.
+        app.buttons["schedule.copyDay"].tap()
+        XCTAssertTrue(app.buttons["Wednesday"].waitForExistence(timeout: 5))
+        app.buttons["Wednesday"].tap()
+        app.buttons["Copy"].tap()
+
+        // Wednesday should now look like Monday.
+        let wednesday = app.buttons["schedule.day.3"]
+        XCTAssertTrue(wednesday.waitForExistence(timeout: 5))
+        wednesday.tap()
+
+        XCTAssertTrue(app.staticTexts["Dishes"].waitForExistence(timeout: 5),
+                      "copying a day should carry its assignments across")
+    }
+
+    /// A second parent is an equal, not a delegate: role is what every RLS policy
+    /// asks about, so claiming this code grants the full set.
+    func testParentCanAddAnotherParentAndShowThemACode() {
+        let app = launchIntoParentMode()
+
+        addParent(app, named: "Bo")
+
+        // The list distinguishes the caller from the parent being set up.
+        XCTAssertTrue(app.staticTexts["This device"].exists,
+                      "the caller's own row should say so")
+        XCTAssertTrue(app.staticTexts["Not set up"].exists,
+                      "a parent who hasn't claimed a device yet should say so")
+
+        // Only someone else's row offers a code. Your own profile is reached by
+        // signing in with Apple, and a code for it would only give it away.
+        XCTAssertFalse(app.buttons["people.parent.Parent"].exists,
+                       "your own row must not be tappable")
+
+        app.buttons["people.parent.Bo"].tap()
+        let code = app.staticTexts["claimCodeSheet.code"]
+        XCTAssertTrue(code.waitForExistence(timeout: 5),
+                      "a second parent needs a code to claim their device")
+        XCTAssertEqual(code.label.count, 8, "claim codes are eight characters")
+    }
+
+    func testArchivingRemovesAChoreFromTheActiveList() {
+        let app = launchIntoParentMode()
+
+        addChore(app, named: "Vacuum")
+
+        app.manageTab.tap()
+        app.buttons["manage.chores"].tap()
+        XCTAssertTrue(app.buttons["Vacuum"].waitForExistence(timeout: 5))
+        app.buttons["Vacuum"].swipeLeft()
+        app.buttons["Archive"].tap()
+
+        // It moves out of Active and into the archived group, rather than vanishing.
+        XCTAssertTrue(app.buttons["Archived (1)"].waitForExistence(timeout: 5),
+                      "an archived chore should still be listed, under Archived")
+    }
+}
